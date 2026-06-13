@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | To-Do App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="topbar" aria-labelledby="page-title">
+      <div>
+        <p class="brand">TaskFlow</p>
+        <h1 id="page-title">To-Do Workspace</h1>
+        <p class="subtitle">Add, organize, schedule, edit, and complete your tasks.</p>
+      </div>
+      <div class="summary" aria-label="Task summary">
+        <span><strong id="totalCount">0</strong>Total</span>
+        <span><strong id="activeCount">0</strong>Open</span>
+        <span><strong id="doneCount">0</strong>Done</span>
+      </div>
+    </section>
+
+    <section class="task-composer" aria-label="Create task">
+      <form id="taskForm">
+        <div class="field task-field">
+          <label for="taskInput">Task name</label>
+          <input id="taskInput" type="text" placeholder="Enter a new task" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="dateInput">Date</label>
+          <input id="dateInput" type="date">
+        </div>
+        <div class="field">
+          <label for="timeInput">Time</label>
+          <input id="timeInput" type="time">
+        </div>
+        <button class="add-btn" type="submit">Add Task</button>
+      </form>
+    </section>
+
+    <section class="controls" aria-label="Task controls">
+      <div class="field search-field">
+        <label for="searchInput">Search</label>
+        <input id="searchInput" type="search" placeholder="Search tasks">
+      </div>
+      <div class="filter-group" role="group" aria-label="Filter tasks">
+        <button class="filter-btn active" type="button" data-filter="all">All</button>
+        <button class="filter-btn" type="button" data-filter="active">Open</button>
+        <button class="filter-btn" type="button" data-filter="completed">Done</button>
+      </div>
+      <button id="clearCompleted" class="clear-btn" type="button">Clear Done</button>
+    </section>
+
+    <section class="task-board" aria-label="Tasks">
+      <ul id="taskList" class="task-list"></ul>
+      <div id="emptyState" class="empty-state">
+        <div class="checkmark">✓</div>
+        <h2>No tasks found</h2>
+        <p>Add a task or change your filter.</p>
+      </div>
+    </section>
+  </main>
+
+  <template id="taskTemplate">
+    <li class="task-item" draggable="true">
+      <button class="complete-toggle" type="button" aria-label="Mark task complete"></button>
+      <div class="task-content">
+        <div class="task-view">
+          <p class="task-title"></p>
+          <p class="task-meta"></p>
+        </div>
+        <form class="edit-form">
+          <input class="edit-title" type="text" required>
+          <input class="edit-date" type="date">
+          <input class="edit-time" type="time">
+          <button class="save-btn" type="submit">Save</button>
+          <button class="cancel-btn" type="button">Cancel</button>
+        </form>
+      </div>
+      <div class="task-actions">
+        <button class="edit-btn" type="button">Edit</button>
+        <button class="delete-btn" type="button">Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
